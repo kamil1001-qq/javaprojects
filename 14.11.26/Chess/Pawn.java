@@ -5,17 +5,16 @@ public class Pawn extends Figure {
 
     @Override // это контролирует сигнатуру переопределяемого метода
     public boolean checkPosition(int column, int row) {
-
         if (this.color.equals("white")) {
-            if (this.column == column && this.row + 1 == row) return true;
-            if (this.column == column && this.row == 1 && row == 3) return true;
-            if ((this.column + 1 == column || this.column - 1 == column) &&
-                    (this.row + 1 == row)) return true;
+            if (this.row == row && this.column + 1 == column) return true;
+            if (this.row == row && this.column == 1 && column == 3) return true;
+            if ((this.row + 1 == row || this.row - 1 == row) &&
+                    (this.column + 1 == column)) return true;
         } else {
-            if (this.column == column && this.row - 1 == row) return true;
-            if (this.column == column && this.row == 6 && row == 4) return true;
-            if ((this.column + 1 == column || this.column - 1 == column) &&
-                    (this.row - 1 == row)) return true;
+            if (this.row == row && this.column - 1 == column) return true;
+            if (this.row == row && this.column == 6 && column == 4) return true;
+            if ((this.row + 1 == row || this.row - 1 == row) &&
+                    (this.column - 1 == column)) return true;
         }
 
         return false;

@@ -5,11 +5,7 @@ public class Rook extends Figure {
 
     @Override // это контролирует сигнатуру переопределяемого метода
     public boolean checkPosition(int column, int row) {
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                if (this.column == column + i && this.row == row + j) return true;
-            }
-        }
+        if (this.column == column || this.row == row) return true;
         return false;
     }
 

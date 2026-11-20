@@ -1,5 +1,3 @@
-import Math
-
 public class Bishop extends Figure {
     public Bishop(int column, int row, String color) {
         super(column, row, color);
