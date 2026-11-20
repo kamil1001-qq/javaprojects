@@ -18,10 +18,8 @@ public abstract class Figure { // abstract - запрещает new Figure, мо
     public abstract boolean checkPosition(int column, int row); // будем переопределять
 
     public void setPosition(int column, int row) {
-        if (checkPosition(column, row)) {
-            this.column = column;
-            this.row = row;
-        }
+        this.column = column;
+        this.row = row;
     }
 
     public abstract String getPresent(); // представление фигуры в виде символа
