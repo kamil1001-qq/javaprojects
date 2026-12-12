@@ -8,6 +8,7 @@ public interface ILinkedList {
     int pop(); // вернуть последний элемент и удалить его из списка
     void add(int value); // добавить в конец
 
+
     default void push(int value) { // просто копия add, не трогаем
         add(value);
     }

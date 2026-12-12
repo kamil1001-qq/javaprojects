@@ -1,7 +1,5 @@
 package ru.itis.inf601.lab1_12.linkedlist;
 
-import java.util.NoSuchElementException;
-
 public class LinkedListImpl implements ILinkedList {
     private Node first;
     private Node last;
@@ -29,7 +27,7 @@ public class LinkedListImpl implements ILinkedList {
         }
 
         else {
-            throw new IllegalArgumentException("Illegal position");
+            throw new IllegalPositionException("Illegal position");
         }
     }
 
@@ -37,7 +35,7 @@ public class LinkedListImpl implements ILinkedList {
     public void add(int value, int position) { // добавляем на индекс position, остальные двигаем
 
         if (position < 0 || position > size()) {
-            throw new IllegalArgumentException("Illegal position");
+            throw new IllegalPositionException("Illegal position");
         }
 
         Node newNode = new Node(value);
@@ -70,7 +68,7 @@ public class LinkedListImpl implements ILinkedList {
     @Override
     public void delete(int position) {
         if (position < 0 || position >= size()) {
-            throw new IllegalArgumentException("Illegal position");
+            throw new IllegalPositionException("Illegal position");
         }
 
         if (size() == 1) {
@@ -101,7 +99,7 @@ public class LinkedListImpl implements ILinkedList {
 
     @Override
     public int pop() { // вернуть последний элемент и удалить его из списка
-        if (size() == 0) throw new NoSuchElementException("Linked list is empty");
+        if (size() == 0) throw new EmptyListException("Linked list is empty");
         else if (size() == 1) {
             int lastValue = last.getValue();
             last = null;
@@ -136,6 +134,7 @@ public class LinkedListImpl implements ILinkedList {
     }
 
     public Node getFirst() {
+        if (first == null) throw new EmptyListException("Linked list is empty");
         return first;
     }
 
@@ -144,10 +143,10 @@ public class LinkedListImpl implements ILinkedList {
     }
 
     public Node getLast() {
+        if (first == null) throw new EmptyListException("Linked list is empty");
         return last;
     }
 
-    public void setLast(Node last) {
-        this.last = last;
+    public void setLast(Node last) { this.last = last;
     }
 }

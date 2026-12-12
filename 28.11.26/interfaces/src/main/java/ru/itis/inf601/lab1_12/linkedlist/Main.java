@@ -1,5 +1,6 @@
 package ru.itis.inf601.lab1_12.linkedlist;
 
+
 public class Main {
     static void main(String[] args) {
 //        Node node1 = new Node(1);
@@ -43,13 +44,33 @@ public class Main {
         LinkedListImpl list = new LinkedListImpl();
 
         System.out.println("Начальный размер: " + list.size());
+        System.out.println("Хотим вызвать pop у пустого списка: ");
+        try {
+            int removedNodeValue = list.pop();
+            System.out.println("Удалили: " + removedNodeValue);
+        } catch (EmptyListException e) {
+            System.out.println(e.getMessage());
+        }
 
         list.add(4);
         list.add(8);
         list.push(3);
-        list.add(15, 1);
+        try {
+            list.add(15, 1);
+        }
+        catch (IllegalPositionException e) {
+            System.out.println(e.getMessage());
+        }
 
         System.out.println("Размер списка после добавления: " + list.size());
+
+        System.out.println("Добавляем элемент на несуществующую позицию:");
+        try {
+            list.add(12, -1);
+        }
+        catch (IllegalPositionException e) {
+            System.out.println(e.getMessage());
+        }
 
         System.out.println("Весь список:");
         for (int i = 0; i < list.size(); i++) {
@@ -62,13 +83,71 @@ public class Main {
             System.out.println(list.get(i));
         }
 
-        int removedNodeValue = list.pop();
-        System.out.println("Удалили: " + removedNodeValue);
+        try {
+            System.out.println("Элемент с индексом 1: " + list.get(1));
+        }
+        catch (IllegalPositionException e) {
+            System.out.println(e.getMessage());
+        }
 
-        list.delete(1);
-        System.out.println("Весь список после удаления " + removedNodeValue + " и элемента с индексом 1:");
+        System.out.println("Хотим получить элемент с несуществующей позиции:");
+        try {
+            list.get(108);
+        }
+        catch (IllegalPositionException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            list.delete(1);
+            System.out.println("Удалили элемент с индексом 1");
+        }
+        catch (IllegalPositionException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            int removedNodeValue = list.pop();
+            System.out.println("Удалили через pop():" + removedNodeValue);
+        } catch (EmptyListException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Весь список: ");
         for (int i = 0; i < list.size(); i++) {
             System.out.println(list.get(i));
+        }
+
+        System.out.println("Хотим удалить элемент с несуществующей позиции:");
+
+        try {
+            list.delete(47);
+        }
+        catch (IllegalPositionException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            int removedNodeValue = list.pop();
+            System.out.println("Удалили через pop():" + removedNodeValue);
+        } catch (EmptyListException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Размер списка: " + list.size());
+
+        System.out.println("Хотим получить первый элемент у пустого списка: ");
+        try {
+            System.out.println("Первый элемент: " + list.getFirst());
+        } catch (EmptyListException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Хотим получить последний элемент у пустого списка: ");
+        try {
+            System.out.println("Последний элемент: " + list.getLast());
+        } catch (EmptyListException e) {
+            System.out.println(e.getMessage());
         }
     }
 }
